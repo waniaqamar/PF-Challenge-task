@@ -1,14 +1,67 @@
-# Lecture 04 — Data Types, Operators & Precision (Written Report)
+# Lecture 03 — Language Fundamentals (Written Solution)
 
-## Task 4.1 — $10^{18}$ Seconds & PKR Note Breakdown
-* **Why 64-bit Integers Are Required:** `int` and `long` are 32-bit on Windows (`INT_MAX = 2,147,483,647`), which overflows at $10^{18}$. Using `unsigned long long` (`ULLONG_MAX` $\approx 1.84 \times 10^{19}$) computes $10^{18}\text{ s} = \mathbf{31,709,791,983\text{ years}, 279\text{ days}, 1\text{ hour}, 46\text{ minutes}, 40\text{ seconds}}$ without loops or conditionals.
-* **PKR Note Breakdown:** Uses sequential `/` and `%` across `5000, 1000, 500, 100, 50, 20, 10, 5, 2, 1` with zero `if` statements.
+## Task 3.1 — Escape Sequences (`task3_1_escape.c`)
 
-## Task 4.2 — 5-Digit Reversal, Rotation & Modulo-9 Proof
-* Since $10^k \equiv 1 \pmod{9}$ for all $k \ge 0$, any 5-digit number $N = 10^4d_1 + 10^3d_2 + 10^2d_3 + 10d_4 + d_5$ satisfies $N \equiv d_1 + d_2 + d_3 + d_4 + d_5 \pmod{9}$.
-* Reversing or rotating digits preserves the digit sum, so $N \bmod 9$, $\text{Reversed} \bmod 9$, and all cyclic rotations share the **exact same remainder modulo 9**.
+| Escape Sequence | ASCII Value | Purpose & Behavior |
+| :--- | :--- | :--- |
+| **`\n`** | `10` (LF) | Moves cursor to the beginning of the next line. |
+| **`\t`** | `9` (HT) | Advances cursor to the next horizontal tab stop. |
+| **`\\`** | `92` | Prints a literal backslash (`\`). |
+| **`\"`** | `34` | Prints a literal double quote (`"`) inside a string literal. |
+| **`\'`** | `39` | Prints a literal single quote (`'`). |
+| **`%%`** | `37` | Prints a literal percent sign (`%`) inside `printf()`. |
+| **`\b`** | `8` (BS) | Moves cursor back one position (e.g., `ABC\bD` prints `ABD`). |
+| **`\r`** | `13` (CR) | Returns cursor to column 1 of the current line. |
 
-## Task 4.3 — Unsigned Wrap-Around & Floating-Point Precision
-* **Unsigned Wrap:** `UINT_MAX + 1U` wraps modulo $2^{32}$ to `0`; `0U - 1U` wraps to `4294967295`.
-* **Signed Overflow:** Signed `INT_MAX + 1` is Undefined Behavior in C17; casting via `unsigned int` wraps two's complement cleanly to `INT_MIN` (`-2147483648`).
-* **Float vs. Double:** `float` has 24-bit mantissa precision (`FLT_DIG = 6`), so `16777216.0f + 1.0f == 16777216.0f`; `double` provides 53-bit precision (`DBL_DIG = 15`).
+---
+
+## Task 3.2 — Formatted Restaurant Receipt (`task3_2_receipt.c`)
+* **Strict Lecture 03 Compliance:** Built using only `printf()` with zero variables, loops, or `scanf()`.
+* **Column Alignment:** Uses `%-20s` (left-aligned item names), `%5d` (right-aligned quantities), and `%10.2f` / `%12.2f` (right-aligned currency columns).
+* **Computed Totals:** Subtotal = `Rs. 2730.00`, GST (16%) = `Rs. 436.80`, Grand Total = `Rs. 3166.80`.
+
+---
+
+## Task 3.3 — C17 Code Generator (`gen.c`)
+* **Double-Escaping Mechanism:** Uses `\"` for quotes, `\\n` to emit literal `\n`, and `%%d` / `%%` to emit format specifiers and modulo operators inside the generated C source code.
+* **Verification:** Compiles cleanly under `gcc -std=c17 -Wall -Wextra` with 0 warnings; redirecting `a.exe > generated.c` produces a valid C17 program printing `Sum = 19, Remainder = 3`.
+
+---
+
+## Task 3.4 — Debugging 11 Errors (`buggy_fixed.c`)
+
+| # | Bug Category | Faulty Construct | Fix Applied |
+| :--- | :--- | :--- | :--- |
+| **1** | Missing Header Brackets | `#include stdio.h` | Changed to `#include <stdio.h>`. |
+| **2** | Non-Standard `main` | `void main()` | Changed to `int main(void)` with `return 0;`. |
+| **3** | Case Sensitivity | `Printf(...)` | Changed to lowercase `printf(...)`. |
+| **4** | Unescaped Backslashes | `"C:\Users\..."` | Escaped backslashes as `"C:\\Users\\..."`. |
+| **5** | Unescaped Inner Quotes | `"Quote: "Clean""` | Escaped inner quotes as `\"`. |
+| **6** | Specifier Mismatch (`int`) | `printf("%f", 42);` | Changed `%f` to `%d`. |
+| **7** | Specifier Mismatch (`double`) | `printf("%d", 3.14);` | Changed `%d` to `%.2f`. |
+| **8** | String vs. Char Literal | `printf("%c", "A");` | Changed `"A"` to single-quoted `'A'`. |
+| **9** | Unescaped Percent | `printf("%d%", 100);` | Doubled percent sign to `"%d%%"`. |
+| **10** | Missing Argument | `printf("Sum: %d\n");` | Added argument `10 + 20`. |
+| **11** | Unterminated Comment / `;` | Unclosed `/*` & missing `;` | Closed comment with `*/` and added `;`. |
+
+---
+
+## Task 3.5 — Predicting 15 `printf` Format Specifier Lines (`predict.c`)
+
+| Line | Format Specifier(s) | Exact Printed Output | Explanation |
+| :--- | :--- | :--- | :--- |
+| **01** | `%d` | `Line 01: [42]` | Default signed decimal output. |
+| **02** | `%5d` | `Line 02: [   42]` | Right-aligned in width 5 with 3 leading spaces. |
+| **03** | `%-5d` | `Line 03: [42   ]` | Left-aligned in width 5 with 3 trailing spaces. |
+| **04** | `%05d` | `Line 04: [00042]` | Zero-padded to width 5. |
+| **05** | `%+d` | `Line 05: [+42] [-42]` | Forces explicit `+` sign on positive numbers. |
+| **06** | `%.2f` | `Line 06: [3.14]` | Rounds floating-point value to 2 decimal places. |
+| **07** | `%8.2f` | `Line 07: [    3.14]` | Width 8, 2 decimals, right-aligned with 4 spaces. |
+| **08** | `%-8.2f` | `Line 08: [3.14    ]` | Width 8, 2 decimals, left-aligned with 4 spaces. |
+| **09** | `%08.2f` | `Line 09: [00003.14]` | Zero-padded to total width 8. |
+| **10** | `%.2e` | `Line 10: [1.23e+03]` | Scientific notation with 2 decimal digits. |
+| **11** | `%d %o %x %X` | `Line 11: [255] [377] [ff] [FF]` | Decimal, octal, lowercase hex, uppercase hex. |
+| **12** | `%#o %#x %#X` | `Line 12: [0377] [0xff] [0XFF]` | `#` flag prepends `0`, `0x`, and `0X` prefixes. |
+| **13** | `%c %d` | `Line 13: [A] [65]` | Character `'A'` and its ASCII decimal code `65`. |
+| **14** | `%.4s %8.4s` | `Line 14: [Hamd] [    Hamd]` | Truncates `"Hamdard"` to 4 chars; pads 4 spaces. |
+| **15** | `%d %.2f` | `Line 15: [3] [3.50]` | Integer division (`3`) vs. floating-point (`3.50`). |
