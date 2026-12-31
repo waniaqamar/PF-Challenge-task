@@ -1,4 +1,4 @@
-# Lecture 02 — Introduction to C (Complete Written Report)
+# Lecture 02 — Introduction to C (Written Solution)
 
 ## Task 2.1 — Standards Detective (`std.c`)
 
@@ -16,7 +16,7 @@
 * **Single-line comment (`//`), `long long`, `for (int i = 0; ...)`, and mixed declarations:** Introduced in **C99**.
 * **`_Static_assert`:** Introduced in **C11**.
 * **`__STDC_VERSION__`:** Introduced in **C95**; prints `199901` (C99), `201112` (C11), `201710` (C17), and `202311` (C23).
-* **`bool`:** Added via `<stdbool.h>` in **C99**; became a built-in keyword in **C23**.
+* **`bool`:** Added via `<stdbool.h>` in **C99**; became a built-in keyword directly in **C23**.
 
 ---
 
