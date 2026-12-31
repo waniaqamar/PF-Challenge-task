@@ -1,4 +1,4 @@
-# Lecture 03 — Language Fundamentals (`printf` & Format Specifiers)
+# Lecture 03 — Language Fundamentals (Written Solution)
 
 ## Task 3.1 — Escape Sequences (`task3_1_escape.c`)
 
